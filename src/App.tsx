@@ -1,5 +1,6 @@
 ﻿import { useMemo, useState } from "react";
 import ResearchDesk from "./components/ResearchDesk";
+import CommandCanvas from "./components/CommandCanvas";
 import type {
   FormEvent,
   ReactNode,
@@ -23,6 +24,7 @@ import {
 } from "./services/opportunityStore";
 
 type Section =
+  | "Command Canvas"
   | "Overview"
   | "Opportunities"
   | "Investor Network"
@@ -32,6 +34,7 @@ type Section =
   | "System";
 
 const NAVIGATION: Section[] = [
+  "Command Canvas",
   "Overview",
   "Opportunities",
   "Investor Network",
@@ -222,6 +225,8 @@ function App() {
   }
 
   function renderPage(): ReactNode {
+    if (section === "Command Canvas") return <CommandCanvas />;
+
     if (!storageReady) {
       return (
         <section className="panel storage-block">
@@ -391,6 +396,7 @@ function App() {
       return <ResearchDesk onAddOpportunity={addResearchOpportunity} />;
     }
     const descriptions: Record<Section, string> = {
+      "Command Canvas": "",
       Overview: "",
       Opportunities: "",
       "Investor Network":
