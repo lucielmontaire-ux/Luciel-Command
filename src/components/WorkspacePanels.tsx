@@ -4,7 +4,7 @@ import {
   Blocks, Bot, BriefcaseBusiness, Check, CircleAlert, Clipboard,
   FileText, Filter, GitBranch, Handshake, Layers3, LockKeyhole,
   Mail, MapPin, Network, Radio, ShieldCheck, Sparkles, Target,
-  Users, Workflow, Zap,
+  Users, Workflow,
 } from "lucide-react";
 import type { Opportunity } from "../domain/opportunity";
 
@@ -91,7 +91,7 @@ export function ContentStudioWorkspace({ opportunities }: { opportunities: Oppor
   </div>;
 }
 
-const automationSteps = [
+const automationSteps: Array<[string, string, string, string]> = [
   ["01","INGEST","Capture approved email, document, link or manual lead","INTAKE"],
   ["02","NORMALIZE","Extract address, market, price, facts and source","LOCAL"],
   ["03","RESEARCH","Resolve parcel and retrieve lawful public evidence","PROVIDER NEEDED"],
@@ -115,7 +115,7 @@ export function AutomationWorkspace() {
     </section>
     <div className="workspace-columns">
       <section className="panel workspace-panel"><div className="workspace-panel-head"><div><span className="eyebrow">CONNECTOR READINESS / 02</span><h3>Required capability layer</h3></div><Blocks size={18}/></div>
-        {[[Mail,"Email intake","Gmail / approved mailbox access","NOT CONNECTED"],[MapPin,"Property research","Lawful county / parcel data adapter","NOT CONNECTED"],[Layers3,"Underwriting","IGNITE workbook handoff","MANUAL"],[Users,"Buyer records","Existing Notion CRM source","NOT CONNECTED"]].map(([Icon,name,detail,state])=><div className="workspace-check-row" key={String(name)}><span className="workspace-inline-icon"><Icon size={15}/></span><div><strong>{String(name)}</strong><small>{String(detail)}</small></div><span className="workspace-stage">{String(state)}</span></div>)}
+        {([[Mail,"Email intake","Gmail / approved mailbox access","NOT CONNECTED"],[MapPin,"Property research","Lawful county / parcel data adapter","NOT CONNECTED"],[Layers3,"Underwriting","IGNITE workbook handoff","MANUAL"],[Users,"Buyer records","Existing Notion CRM source","NOT CONNECTED"]] as Array<[typeof Mail, string, string, string]>).map(([Icon,name,detail,state])=><div className="workspace-check-row" key={String(name)}><span className="workspace-inline-icon"><Icon size={15}/></span><div><strong>{String(name)}</strong><small>{String(detail)}</small></div><span className="workspace-stage">{String(state)}</span></div>)}
       </section>
       <section className="panel workspace-panel"><div className="workspace-panel-head"><div><span className="eyebrow">EXECUTION POLICY / 03</span><h3>Guarded operations</h3></div><ShieldCheck size={18}/></div>
         {["No offer, counter or financial term is sent automatically.","No CRM or workbook write occurs without an approved handoff.","Source, assumption and calculated values remain distinct.","External messages require a human review and send decision."].map((line,i)=><div className="workspace-policy-row" key={line}><span>{i===3?<LockKeyhole size={15}/>:<BadgeCheck size={15}/>}</span>{line}</div>)}
