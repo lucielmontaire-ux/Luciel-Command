@@ -3,6 +3,7 @@ import {
   addEdge,
   Background,
   Controls,
+  Handle,
   MiniMap,
   Panel,
   ReactFlow,
@@ -11,6 +12,7 @@ import {
   type Connection,
   type Edge,
   type Node,
+  Position,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import "./CommandCanvas.css";
@@ -71,6 +73,14 @@ const initialEdges: Edge[] = [
 function CommandNode({ data }: { data: { label: string; subtitle: string; state: string; icon: string } }) {
   return (
     <div className={`command-node-inner state-${data.state}`}>
+      <Handle type="target" position={Position.Top} id="target-top" />
+      <Handle type="source" position={Position.Top} id="source-top" />
+      <Handle type="target" position={Position.Right} id="target-right" />
+      <Handle type="source" position={Position.Right} id="source-right" />
+      <Handle type="target" position={Position.Bottom} id="target-bottom" />
+      <Handle type="source" position={Position.Bottom} id="source-bottom" />
+      <Handle type="target" position={Position.Left} id="target-left" />
+      <Handle type="source" position={Position.Left} id="source-left" />
       <div className="command-node-top">
         <span className="command-node-icon">{data.icon}</span>
         <span className="command-node-indicator" />
