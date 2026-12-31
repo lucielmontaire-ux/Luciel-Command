@@ -1,4 +1,5 @@
-﻿import { useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
+import GlobalCommandLayer from "./components/GlobalCommandLayer";
 import ResearchDesk from "./components/ResearchDesk";
 import CommandCanvas from "./components/CommandCanvas";
 import { InvestorNetworkWorkspace, ContentStudioWorkspace, AutomationWorkspace, SystemWorkspace } from "./components/WorkspacePanels";
@@ -110,6 +111,19 @@ function App() {
   const [form, setForm] = useState<OpportunityInput>(EMPTY_FORM);
   const [formError, setFormError] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
+
+  useEffect(() => {
+    function handleGlobalKeys(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setCommandOpen((open) => !open);
+      }
+      if (event.key === "Escape") setCommandOpen(false);
+    }
+    window.addEventListener("keydown", handleGlobalKeys);
+    return () => window.removeEventListener("keydown", handleGlobalKeys);
+  }, []);
 
 
 
@@ -497,6 +511,8 @@ function App() {
             LUCIÃˆL <span>/</span> {section.toUpperCase()}
           </div>
 
+          <button className="global-command-trigger" onClick={() => setCommandOpen(true)} aria-label="Open universal command interface" title="Open commands (Ctrl or Cmd + K)"><span aria-hidden="true">✧</span> <span>COMMAND</span> <kbd>CTRL K</kbd></button>
+
           <div className="topbar-status">
             <span className="status-dot positive" />
             <span>LOCAL SESSION</span>
@@ -510,7 +526,7 @@ function App() {
             </div>
           )}
 
-          {renderPage()}
+          <div key={section} className="page-transition">{renderPage()}</div>
         </div>
 
         <footer className="app-footer">
@@ -518,6 +534,15 @@ function App() {
           <span>LOCAL FOUNDATION Â· MILESTONE 01</span>
         </footer>
       </main>
+
+      <GlobalCommandLayer
+        open={commandOpen}
+        activeSection={section}
+        onClose={() => setCommandOpen(false)}
+        onNavigate={setSection}
+        onNewOpportunity={() => { setSection("Opportunities"); setShowForm(true); }}
+        onSearch={(query) => { setSearch(query); setSection("Opportunities"); }}
+      />
 
       {showForm && (
         <div
