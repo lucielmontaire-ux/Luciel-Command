@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import {
   addEdge,
   Background,
@@ -93,10 +93,38 @@ function CommandNode({ data }: { data: { label: string; subtitle: string; state:
 }
 
 const nodeTypes = { command: CommandNode };
+const GRAPH_STORAGE_KEY = "luciel-command-canvas-v1";
+
+function loadGraphState(): { nodes: Node[]; edges: Edge[] } {
+  if (typeof window === "undefined") return { nodes: initialNodes, edges: initialEdges };
+
+  try {
+    const saved = window.localStorage.getItem(GRAPH_STORAGE_KEY);
+    if (!saved) return { nodes: initialNodes, edges: initialEdges };
+
+    const parsed = JSON.parse(saved) as { nodes?: Node[]; edges?: Edge[] };
+    return {
+      nodes: Array.isArray(parsed.nodes) ? parsed.nodes : initialNodes,
+      edges: Array.isArray(parsed.edges) ? parsed.edges : initialEdges,
+    };
+  } catch {
+    return { nodes: initialNodes, edges: initialEdges };
+  }
+}
+
+const savedGraph = loadGraphState();
 
 export default function CommandCanvas() {
-  const [nodes, , onNodesChange] = useNodesState(initialNodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
+  const [nodes, , onNodesChange] = useNodesState(savedGraph.nodes);
+  const [edges, setEdges, onEdgesChange] = useEdgesState(savedGraph.edges);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(GRAPH_STORAGE_KEY, JSON.stringify({ nodes, edges }));
+    } catch {
+      // Keep the canvas usable if browser storage is unavailable or full.
+    }
+  }, [nodes, edges]);
   const onConnect = useCallback(
     (connection: Connection) => setEdges((current) => addEdge({ ...connection, animated: true }, current)),
     [setEdges],
@@ -123,7 +151,7 @@ export default function CommandCanvas() {
       <section className="command-canvas-frame">
         <div className="command-canvas-toolbar">
           <div><span className="command-live-pulse" /> SYSTEM MAP <span className="command-toolbar-divider">/</span> DRAG NODES · CONNECT PORTS</div>
-          <span>WORKSPACE GRAPH · LOCAL STATE</span>
+          <span>WORKSPACE GRAPH · AUTO-SAVED LOCALLY</span>
         </div>
         <div className="command-flow">
           <ReactFlow
