@@ -58,3 +58,77 @@
 @media(max-width:900px){.command-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.command-lower-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.command-heading{align-items:flex-start;flex-direction:column}.command-heading-status{font-size:8px}.command-canvas-toolbar{padding:0 10px;font-size:8px}.command-canvas-toolbar>span{display:none}.command-flow{height:440px}.command-node-inner{width:170px;min-height:104px}.command-core .command-node-inner{width:190px}.command-surface-row{grid-template-columns:22px minmax(0,1fr)}.command-surface-state{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.command-environment,.command-live-pulse,.command-node-indicator,.command-flow .react-flow__edge.animated path{animation:none!important;transition:none!important}}
+
+
+/* Emeris Inquiline identity — central intelligence and specialist agent constellation */
+.command-heading h2 { letter-spacing:-1.8px; }
+.command-heading h2:after {
+  content:" / INQUILINE"; display:inline-block; margin-left:10px; color:#83d9d7;
+  font-size:.38em; font-weight:560; letter-spacing:2px; vertical-align:middle;
+}
+.command-heading-status { padding:10px 14px; border-radius:999px; background:linear-gradient(110deg,rgba(30,80,86,.48),rgba(49,45,83,.35)); }
+.command-metrics>div { min-height:82px; padding:15px 17px; border-radius:11px; backdrop-filter:blur(14px); }
+.command-metrics>div:first-child { border-color:#4b8e91; background:linear-gradient(140deg,rgba(27,73,77,.72),rgba(14,29,44,.93)); }
+.command-canvas-frame { border-radius:18px; }
+.command-canvas-toolbar { height:48px; padding:0 18px; }
+.command-flow { height:690px; }
+.command-flow .react-flow__background { opacity:.34; }
+.command-flow .react-flow__edge-path { stroke-width:2; }
+.command-flow .react-flow__edge.animated path { stroke-dasharray:7 7; animation:command-flow-dash 1.7s linear infinite; }
+.command-node-inner {
+  position:relative; width:220px; min-height:124px; padding:15px 16px 13px;
+  border-radius:14px; border-color:rgba(128,190,218,.34);
+  background:linear-gradient(145deg,rgba(24,48,69,.98),rgba(10,23,40,.98) 78%);
+  box-shadow:0 18px 46px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.11);
+}
+.command-node-inner:before {
+  content:""; position:absolute; top:0; left:18px; right:18px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(142,226,231,.45),rgba(180,160,255,.2),transparent);
+}
+.command-node-inner:hover { transform:translateY(-2px); }
+.command-node-top { margin-bottom:5px; }
+.command-node-icon { width:31px; height:31px; border-radius:9px; font-size:17px; }
+.command-node-indicator { width:7px; height:7px; }
+.command-node-inner>strong { font-size:10px; letter-spacing:1px; }
+.command-node-inner>span { font-size:9px; line-height:1.5; }
+.command-node-state { display:flex; align-items:center; gap:6px; margin-top:6px; font-size:7px; letter-spacing:1.3px; }
+.command-node-state:before { content:""; width:4px; height:4px; border-radius:50%; background:currentColor; opacity:.85; }
+.command-core .command-node-inner {
+  width:255px; min-height:150px; padding:18px 19px 16px;
+  border-color:rgba(139,235,229,.72);
+  background:
+    radial-gradient(circle at 50% 0%,rgba(89,211,204,.23),transparent 58%),
+    linear-gradient(145deg,rgba(29,79,86,.99),rgba(13,34,53,.99) 78%);
+  box-shadow:0 0 0 1px rgba(131,229,226,.15),0 0 0 10px rgba(93,206,203,.025),0 0 62px rgba(74,205,207,.2),0 24px 58px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.16);
+}
+.command-core .command-node-inner:after {
+  content:""; position:absolute; inset:-10px; z-index:-1; border:1px solid rgba(111,222,220,.13);
+  border-radius:20px; animation:emeris-orbit 5s ease-in-out infinite;
+}
+@keyframes emeris-orbit { 0%,100%{transform:scale(.985);opacity:.48} 50%{transform:scale(1.025);opacity:1} }
+.command-core .command-node-icon {
+  width:39px; height:39px; border-radius:12px; border-color:rgba(147,242,234,.55);
+  background:linear-gradient(145deg,rgba(79,185,177,.35),rgba(76,83,145,.3));
+  color:#e0fffb; font-size:24px; box-shadow:0 0 24px rgba(111,231,222,.14);
+}
+.command-core .command-node-inner>strong { font-size:14px; letter-spacing:2px; }
+.command-core .command-node-inner>span { color:#b1d6dc; }
+.command-core .command-node-state { color:#a8f0e8; }
+.command-approval .command-node-inner {
+  border-color:rgba(222,188,132,.43);
+  background:linear-gradient(145deg,rgba(64,53,41,.98),rgba(25,27,37,.98));
+}
+.command-flow .react-flow__handle { width:8px; height:8px; border:1px solid #a4f1eb; background:#173e48; box-shadow:0 0 9px rgba(106,218,214,.25); }
+.command-flow .react-flow__controls { border-radius:11px; }
+.command-flow .react-flow__minimap { border-radius:11px; }
+.command-canvas-hint { padding:9px 12px; }
+@media(max-width:900px) { .command-flow { height:600px; } }
+@media(max-width:650px) {
+  .command-heading h2:after { display:block; margin:5px 0 0; }
+  .command-flow { height:520px; }
+  .command-node-inner { width:190px; min-height:116px; }
+  .command-core .command-node-inner { width:215px; min-height:137px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .command-core .command-node-inner:after { animation:none!important; }
+}
