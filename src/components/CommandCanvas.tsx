@@ -92,7 +92,7 @@ function loadGraphState(): { nodes: Node[]; edges: Edge[] } {
 
 const savedGraph = loadGraphState();
 
-type WorkspaceDestination = "Research Desk" | "Investor Network" | "Opportunities";
+type WorkspaceDestination = "Research Desk" | "Investor Network" | "Opportunities" | "Content Studio" | "Automation";
 
 export default function CommandCanvas({
   onNavigate,
