@@ -128,6 +128,8 @@ export default function ResearchDesk({
   const [record, setRecord] = useState<ResearchRecord>(readRecord);
   const [saved, setSaved] = useState(true);
   const [message, setMessage] = useState("");
+  const [intakeUrl, setIntakeUrl] = useState("");
+  const [intakeText, setIntakeText] = useState("");
 
   const [compForm, setCompForm] = useState({
     address: "",
@@ -171,6 +173,40 @@ export default function ResearchDesk({
   function saveRecord(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     persist(record);
+  }
+
+  function capturePropertyIntake() {
+    const sourceText = intakeText.trim();
+    const sourceUrl = intakeUrl.trim();
+
+    if (!sourceText && !sourceUrl) {
+      setMessage("Paste listing details or enter a source URL before capturing intake.");
+      return;
+    }
+
+    const evidence: Evidence = {
+      id: newId(),
+      title: "Property intake source capture",
+      type: "Listing",
+      status: "Unverified",
+      source: sourceUrl || "User-provided listing text",
+      url: sourceUrl,
+      notes: sourceText || "Source URL captured. Review the page and verify property facts.",
+      date: new Date().toISOString(),
+    };
+
+    const next: ResearchRecord = {
+      ...record,
+      notes: [record.notes.trim(), sourceText ? "RAW LISTING INTAKE:\\n" + sourceText : "", sourceUrl ? "LISTING SOURCE: " + sourceUrl : ""]
+        .filter(Boolean)
+        .join("\\n\\n"),
+      evidence: [evidence, ...record.evidence],
+    };
+
+    persist(next);
+    setIntakeText("");
+    setIntakeUrl("");
+    setMessage("Intake captured in the property profile and evidence register. Facts remain unverified.");
   }
 
   function addComparable(event: FormEvent<HTMLFormElement>) {
@@ -332,6 +368,44 @@ export default function ResearchDesk({
           {message}
         </div>
       )}
+
+      <section className="panel">
+        <div className="research-panel-heading">
+          <div>
+            <span className="eyebrow">00 / PROPERTY INTAKE</span>
+            <h3>Capture a listing or deal lead</h3>
+          </div>
+          <FileSearch size={19} />
+        </div>
+        <p className="muted">
+          Paste listing text and/or its source URL. This captures the original material for review; it does not claim to scrape or verify the listing.
+        </p>
+        <div className="research-grid">
+          <label className="research-field research-wide">
+            Listing or source URL
+            <input
+              type="url"
+              value={intakeUrl}
+              onChange={(event) => setIntakeUrl(event.target.value)}
+              placeholder="https://..."
+            />
+          </label>
+          <label className="research-field research-wide">
+            Listing text / deal message
+            <textarea
+              rows={5}
+              value={intakeText}
+              onChange={(event) => setIntakeText(event.target.value)}
+              placeholder="Paste the property description, seller message, price, condition, terms, or other deal details..."
+            />
+          </label>
+        </div>
+        <div className="research-actions">
+          <button type="button" className="button primary" onClick={capturePropertyIntake}>
+            <Save size={14} /> Capture property intake
+          </button>
+        </div>
+      </section>
 
       <form onSubmit={saveRecord}>
         <section className="panel">
