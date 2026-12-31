@@ -396,6 +396,10 @@ function App() {
     if (section === "Research Desk") {
       return <ResearchDesk onAddOpportunity={addResearchOpportunity} />;
     }
+    if (section === "Investor Network") return <InvestorNetworkWorkspace />;
+    if (section === "Content Studio") return <ContentStudioWorkspace opportunities={activeOpportunities} />;
+    if (section === "Automation") return <AutomationWorkspace />;
+    if (section === "System") return <SystemWorkspace storageReady={storageReady} storageError={storageError} opportunityCount={activeOpportunities.length} />;
     const descriptions: Record<Section, string> = {
       "Command Canvas": "",
       Overview: "",
