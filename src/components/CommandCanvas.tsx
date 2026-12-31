@@ -18,55 +18,28 @@ import "@xyflow/react/dist/style.css";
 import "./CommandCanvas.css";
 
 const initialNodes: Node[] = [
-  {
-    id: "emeris",
-    position: { x: 350, y: 190 },
-    data: { label: "EMERIS", subtitle: "Central intelligence · coordinator", state: "active", icon: "✦" },
-    type: "command",
-    className: "command-node command-core",
-  },
-  {
-    id: "intake",
-    position: { x: 40, y: 45 },
-    data: { label: "PROPERTY INTAKE", subtitle: "Links · documents · messages", state: "ready", icon: "↘" },
-    type: "command",
-    className: "command-node",
-  },
-  {
-    id: "research",
-    position: { x: 650, y: 35 },
-    data: { label: "ASSET INTELLIGENCE", subtitle: "Public records · sold comps", state: "standby", icon: "⌕" },
-    type: "command",
-    className: "command-node",
-  },
-  {
-    id: "underwriting",
-    position: { x: 675, y: 315 },
-    data: { label: "IGNITE UNDERWRITING", subtitle: "Property-level financial model", state: "standby", icon: "▥" },
-    type: "command",
-    className: "command-node",
-  },
-  {
-    id: "investors",
-    position: { x: 35, y: 350 },
-    data: { label: "INVESTOR INTELLIGENCE", subtitle: "Buyer criteria · capital fit", state: "standby", icon: "◎" },
-    type: "command",
-    className: "command-node",
-  },
-  {
-    id: "approval",
-    position: { x: 355, y: 420 },
-    data: { label: "APPROVAL GATE", subtitle: "Human review before action", state: "guarded", icon: "◇" },
-    type: "command",
-    className: "command-node command-approval",
-  },
+  { id: "emeris", position: { x: 500, y: 285 }, data: { label: "EMERIS INQUILINE", subtitle: "Central intelligence · orchestration", state: "active", icon: "✧" }, type: "command", className: "command-node command-core" },
+  { id: "intake", position: { x: 80, y: 65 }, data: { label: "OPPORTUNITY INTAKE", subtitle: "Property leads · documents · links", state: "ready", icon: "↘" }, type: "command", className: "command-node" },
+  { id: "research", position: { x: 440, y: 25 }, data: { label: "ASSET INTELLIGENCE", subtitle: "Evidence · sold comps · market", state: "standby", icon: "⌕" }, type: "command", className: "command-node" },
+  { id: "underwriting", position: { x: 850, y: 75 }, data: { label: "IGNITE UNDERWRITING", subtitle: "Deal math · finance structures", state: "standby", icon: "▥" }, type: "command", className: "command-node" },
+  { id: "investors", position: { x: 80, y: 340 }, data: { label: "INVESTOR INTELLIGENCE", subtitle: "Buyer criteria · qualification", state: "standby", icon: "◎" }, type: "command", className: "command-node" },
+  { id: "matching", position: { x: 440, y: 500 }, data: { label: "DEAL MATCHING", subtitle: "Property-to-buyer fit analysis", state: "standby", icon: "⟷" }, type: "command", className: "command-node" },
+  { id: "communications", position: { x: 850, y: 350 }, data: { label: "COMMUNICATIONS", subtitle: "Message review · draft preparation", state: "standby", icon: "✉" }, type: "command", className: "command-node" },
+  { id: "followup", position: { x: 80, y: 620 }, data: { label: "FOLLOW-UP OPERATIONS", subtitle: "Next actions · milestone tracking", state: "standby", icon: "◷" }, type: "command", className: "command-node" },
+  { id: "capital", position: { x: 850, y: 620 }, data: { label: "CAPITAL & REFERRALS", subtitle: "Introductions · fee outcomes", state: "standby", icon: "◇" }, type: "command", className: "command-node" },
+  { id: "approval", position: { x: 500, y: 760 }, data: { label: "APPROVAL GATE", subtitle: "Human review before external action", state: "guarded", icon: "⬡" }, type: "command", className: "command-node command-approval" },
 ];
 
 const initialEdges: Edge[] = [
   { id: "e-intake-emeris", source: "intake", target: "emeris", animated: true, className: "command-edge" },
   { id: "e-emeris-research", source: "emeris", target: "research", animated: true, className: "command-edge" },
-  { id: "e-research-underwriting", source: "research", target: "underwriting", className: "command-edge" },
-  { id: "e-investors-emeris", source: "investors", target: "emeris", className: "command-edge" },
+  { id: "e-research-underwriting", source: "research", target: "underwriting", animated: true, className: "command-edge" },
+  { id: "e-investors-emeris", source: "investors", target: "emeris", animated: true, className: "command-edge" },
+  { id: "e-emeris-matching", source: "emeris", target: "matching", animated: true, className: "command-edge" },
+  { id: "e-matching-investors", source: "matching", target: "investors", className: "command-edge" },
+  { id: "e-emeris-comms", source: "emeris", target: "communications", animated: true, className: "command-edge" },
+  { id: "e-comms-followup", source: "communications", target: "followup", className: "command-edge" },
+  { id: "e-followup-capital", source: "followup", target: "capital", className: "command-edge" },
   { id: "e-emeris-approval", source: "emeris", target: "approval", animated: true, className: "command-edge command-edge-guarded" },
 ];
 
@@ -103,9 +76,14 @@ function loadGraphState(): { nodes: Node[]; edges: Edge[] } {
     if (!saved) return { nodes: initialNodes, edges: initialEdges };
 
     const parsed = JSON.parse(saved) as { nodes?: Node[]; edges?: Edge[] };
+    const savedNodes = Array.isArray(parsed.nodes) ? parsed.nodes : [];
+    const savedEdges = Array.isArray(parsed.edges) ? parsed.edges : [];
+    const savedNodeIds = new Set(savedNodes.map((node) => node.id));
+    const savedEdgeIds = new Set(savedEdges.map((edge) => edge.id));
     return {
-      nodes: Array.isArray(parsed.nodes) ? parsed.nodes : initialNodes,
-      edges: Array.isArray(parsed.edges) ? parsed.edges : initialEdges,
+      // Preserve existing user layout and connections while adding new default agents.
+      nodes: [...savedNodes, ...initialNodes.filter((node) => !savedNodeIds.has(node.id))],
+      edges: [...savedEdges, ...initialEdges.filter((edge) => !savedEdgeIds.has(edge.id))],
     };
   } catch {
     return { nodes: initialNodes, edges: initialEdges };
@@ -142,21 +120,21 @@ export default function CommandCanvas({
         <div>
           <span className="eyebrow">EMERIS COMMAND ENVIRONMENT / 01</span>
           <h2>Command Canvas</h2>
-          <p className="muted">A visual control surface for intelligence, tools and deal workflows.</p>
+          <p className="muted">Emeris Inquiline coordinates the intelligence network. Select an agent to open its operating workspace.</p>
         </div>
         <div className="command-heading-status"><span className="command-live-pulse" /> LOCAL CONTROL LAYER</div>
       </div>
 
       <div className="command-metrics">
-        <div><span>CORE</span><strong>EMERIS</strong><small>Coordinator</small></div>
-        <div><span>WORKFLOW</span><strong>5 NODES</strong><small>Capability map</small></div>
+        <div><span>CORE</span><strong>EMERIS INQUILINE</strong><small>AI orchestrator</small></div>
+        <div><span>WORKFLOW</span><strong>10 NODES</strong><small>Agent & control map</small></div>
         <div><span>EXECUTION</span><strong>GUARDED</strong><small>Human approval required</small></div>
         <div><span>CONNECTIONS</span><strong>{edges.length}</strong><small>Editable pathways</small></div>
       </div>
 
       <section className="command-canvas-frame">
         <div className="command-canvas-toolbar">
-          <div><span className="command-live-pulse" /> SYSTEM MAP <span className="command-toolbar-divider">/</span> DRAG NODES · CONNECT PORTS · SELECT TO OPEN</div>
+          <div><span className="command-live-pulse" /> SYSTEM MAP <span className="command-toolbar-divider">/</span> DRAG NODES · CONNECT PORTS · SELECT AN AGENT</div>
           <span>WORKSPACE GRAPH · AUTO-SAVED LOCALLY</span>
         </div>
         <div className="command-flow">
@@ -168,13 +146,19 @@ export default function CommandCanvas({
             onEdgesChange={onEdgesChange}
             onConnect={onConnect}
             onNodeClick={(_, node) => {
-              if (node.id === "intake" || node.id === "research" || node.id === "underwriting") {
-                onNavigate("Research Desk");
-              } else if (node.id === "investors") {
-                onNavigate("Investor Network");
-              } else if (node.id === "approval") {
-                onNavigate("Opportunities");
-              }
+              const destinations: Record<string, WorkspaceDestination> = {
+                intake: "Opportunities",
+                research: "Research Desk",
+                underwriting: "Research Desk",
+                investors: "Investor Network",
+                matching: "Investor Network",
+                communications: "Content Studio",
+                followup: "Automation",
+                capital: "Investor Network",
+                approval: "Opportunities",
+              };
+              const destination = destinations[node.id];
+              if (destination) onNavigate(destination);
             }}
             fitView
             fitViewOptions={{ padding: 0.18 }}
