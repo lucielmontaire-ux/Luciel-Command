@@ -1,6 +1,7 @@
 ﻿import { useMemo, useState } from "react";
 import ResearchDesk from "./components/ResearchDesk";
 import CommandCanvas from "./components/CommandCanvas";
+import { InvestorNetworkWorkspace, ContentStudioWorkspace, AutomationWorkspace, SystemWorkspace } from "./components/WorkspacePanels";
 import type {
   FormEvent,
   ReactNode,
