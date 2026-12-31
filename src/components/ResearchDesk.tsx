@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import "./ResearchDesk.css";
 import ComparableResearch from "./ComparableResearch";
+import type { OpportunityInput } from "../domain/opportunity";
 
 type EvidenceStatus = "Unverified" | "Reviewed" | "Verified";
 type EvidenceType =
@@ -119,7 +120,11 @@ function newId(): string {
   return crypto.randomUUID();
 }
 
-export default function ResearchDesk() {
+export default function ResearchDesk({
+  onAddOpportunity,
+}: {
+  onAddOpportunity: (input: OpportunityInput) => boolean;
+}) {
   const [record, setRecord] = useState<ResearchRecord>(readRecord);
   const [saved, setSaved] = useState(true);
   const [message, setMessage] = useState("");
@@ -265,6 +270,38 @@ export default function ResearchDesk() {
     percentageValue === null
       ? null
       : percentageValue - rehab - otherCosts - desiredMargin;
+
+  function handoffOpportunity() {
+    if (!record.address.trim() || !record.market.trim()) {
+      setMessage("Enter the property address and market before adding this record to Opportunities.");
+      return;
+    }
+
+    const notes = [
+      record.notes.trim(),
+      "Created from the Research Desk. Verify all facts and underwriting assumptions.",
+      `Preliminary MAO: ${currency(maxOffer)}`,
+      `ARV basis: ${currency(percentageValue)} at ${record.arvPercentage}% of estimated ARV.`,
+    ].filter(Boolean).join("\n\n");
+
+    const added = onAddOpportunity({
+      address: record.address.trim(),
+      market: record.market.trim(),
+      strategy: "Other",
+      askingPrice: record.askingPrice,
+      estimatedValue: record.arv,
+      source: "Research Desk",
+      notes,
+    });
+
+    if (!added) {
+      setMessage("Opportunity could not be saved. Check the local storage warning and try again.");
+      return;
+    }
+
+    persist(record);
+    setMessage("Research profile saved and added to Opportunities.");
+  }
 
   const compPrices = record.comparables.map((item) => item.salePrice);
   const averageComp =
@@ -789,6 +826,16 @@ export default function ResearchDesk() {
             <span>Preliminary MAO</span>
             <strong>{currency(maxOffer)}</strong>
           </div>
+        </div>
+
+        <div className="research-actions">
+          <button
+            type="button"
+            className="button primary"
+            onClick={handoffOpportunity}
+          >
+            <Save size={14} /> Add property to Opportunities
+          </button>
         </div>
 
         <p className="research-disclaimer">
