@@ -114,7 +114,13 @@ function loadGraphState(): { nodes: Node[]; edges: Edge[] } {
 
 const savedGraph = loadGraphState();
 
-export default function CommandCanvas() {
+type WorkspaceDestination = "Research Desk" | "Investor Network" | "Opportunities";
+
+export default function CommandCanvas({
+  onNavigate,
+}: {
+  onNavigate: (section: WorkspaceDestination) => void;
+}) {
   const [nodes, , onNodesChange] = useNodesState(savedGraph.nodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(savedGraph.edges);
 
@@ -150,7 +156,7 @@ export default function CommandCanvas() {
 
       <section className="command-canvas-frame">
         <div className="command-canvas-toolbar">
-          <div><span className="command-live-pulse" /> SYSTEM MAP <span className="command-toolbar-divider">/</span> DRAG NODES · CONNECT PORTS</div>
+          <div><span className="command-live-pulse" /> SYSTEM MAP <span className="command-toolbar-divider">/</span> DRAG NODES · CONNECT PORTS · SELECT TO OPEN</div>
           <span>WORKSPACE GRAPH · AUTO-SAVED LOCALLY</span>
         </div>
         <div className="command-flow">
@@ -161,6 +167,15 @@ export default function CommandCanvas() {
             onNodesChange={onNodesChange}
             onEdgesChange={onEdgesChange}
             onConnect={onConnect}
+            onNodeClick={(_, node) => {
+              if (node.id === "intake" || node.id === "research" || node.id === "underwriting") {
+                onNavigate("Research Desk");
+              } else if (node.id === "investors") {
+                onNavigate("Investor Network");
+              } else if (node.id === "approval") {
+                onNavigate("Opportunities");
+              }
+            }}
             fitView
             fitViewOptions={{ padding: 0.18 }}
             minZoom={0.35}
