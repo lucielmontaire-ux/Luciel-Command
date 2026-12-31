@@ -100,6 +100,13 @@ const automationSteps: Array<[string, string, string, string]> = [
   ["06","APPROVE","Human reviews external communication and terms","GATE"],
 ];
 
+const connectorCapabilities: Array<[typeof Mail, string, string, string]> = [
+  [Mail, "Email intake", "Gmail / approved mailbox access", "NOT CONNECTED"],
+  [MapPin, "Property research", "Lawful county / parcel data adapter", "NOT CONNECTED"],
+  [Layers3, "Underwriting", "IGNITE workbook handoff", "MANUAL"],
+  [Users, "Buyer records", "Existing Notion CRM source", "NOT CONNECTED"],
+];
+
 export function AutomationWorkspace() {
   return <div className="workspace-page">
     <PageIntro code="06 / ORCHESTRATION" title="Automation Control" subtitle="A guarded workflow map for the acquisitions operating cycle. Design visibility is active; external execution is not connected." status="BLUEPRINT · NOT RUNNING" />
@@ -115,7 +122,7 @@ export function AutomationWorkspace() {
     </section>
     <div className="workspace-columns">
       <section className="panel workspace-panel"><div className="workspace-panel-head"><div><span className="eyebrow">CONNECTOR READINESS / 02</span><h3>Required capability layer</h3></div><Blocks size={18}/></div>
-        {([[Mail,"Email intake","Gmail / approved mailbox access","NOT CONNECTED"],[MapPin,"Property research","Lawful county / parcel data adapter","NOT CONNECTED"],[Layers3,"Underwriting","IGNITE workbook handoff","MANUAL"],[Users,"Buyer records","Existing Notion CRM source","NOT CONNECTED"]] as Array<[typeof Mail, string, string, string]>).map(([Icon,name,detail,state])=><div className="workspace-check-row" key={String(name)}><span className="workspace-inline-icon"><Icon size={15}/></span><div><strong>{String(name)}</strong><small>{String(detail)}</small></div><span className="workspace-stage">{String(state)}</span></div>)}
+        {connectorCapabilities.map(([Icon,name,detail,state])=><div className="workspace-check-row" key={String(name)}><span className="workspace-inline-icon"><Icon size={15}/></span><div><strong>{String(name)}</strong><small>{String(detail)}</small></div><span className="workspace-stage">{String(state)}</span></div>)}
       </section>
       <section className="panel workspace-panel"><div className="workspace-panel-head"><div><span className="eyebrow">EXECUTION POLICY / 03</span><h3>Guarded operations</h3></div><ShieldCheck size={18}/></div>
         {["No offer, counter or financial term is sent automatically.","No CRM or workbook write occurs without an approved handoff.","Source, assumption and calculated values remain distinct.","External messages require a human review and send decision."].map((line,i)=><div className="workspace-policy-row" key={line}><span>{i===3?<LockKeyhole size={15}/>:<BadgeCheck size={15}/>}</span>{line}</div>)}
