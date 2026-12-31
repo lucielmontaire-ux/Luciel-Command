@@ -152,6 +152,15 @@ function App() {
     return true;
   }
 
+  function addResearchOpportunity(input: OpportunityInput): boolean {
+    const next = [createOpportunity(input), ...opportunities];
+
+    if (!commit(next)) return false;
+
+    setSection("Opportunities");
+    return true;
+  }
+
   function submitOpportunity(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFormError("");
@@ -379,7 +388,7 @@ function App() {
     }
 
     if (section === "Research Desk") {
-      return <ResearchDesk />;
+      return <ResearchDesk onAddOpportunity={addResearchOpportunity} />;
     }
     const descriptions: Record<Section, string> = {
       Overview: "",
