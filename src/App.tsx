@@ -225,7 +225,7 @@ function App() {
   }
 
   function renderPage(): ReactNode {
-    if (section === "Command Canvas") return <CommandCanvas />;
+    if (section === "Command Canvas") return <CommandCanvas onNavigate={setSection} />;
 
     if (!storageReady) {
       return (
