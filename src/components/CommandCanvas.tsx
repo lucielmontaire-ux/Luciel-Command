@@ -85,10 +85,10 @@ function CommandNode({ data }: { data: { label: string; subtitle: string; state:
 const nodeTypes = { command: CommandNode };
 
 export default function CommandCanvas() {
-  const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
+  const [nodes, , onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
   const onConnect = useCallback(
-    (connection: Connection) => setEdges((current) => addEdge({ ...connection, animated: true, className: "command-edge" }, current)),
+    (connection: Connection) => setEdges((current) => addEdge({ ...connection, animated: true }, current)),
     [setEdges],
   );
 
