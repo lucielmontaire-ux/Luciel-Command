@@ -464,7 +464,7 @@ function App() {
           <div className="brand-mark">L</div>
           <div>
             <strong>LUCIÃˆL</strong>
-            <span>COMMAND WORKSTATION</span>
+            <span>IGNITE · EMERIS INQUILINE</span>
           </div>
         </div>
 
@@ -515,7 +515,7 @@ function App() {
 
           <div className="topbar-status">
             <span className="status-dot positive" />
-            <span>LOCAL SESSION</span>
+            <span>TYPE II · LOCAL SESSION</span>
           </div>
         </header>
 
@@ -526,12 +526,12 @@ function App() {
             </div>
           )}
 
-          <div key={section} className="page-transition">{renderPage()}</div>
+          <div key={section} className="page-transition" data-workspace={section.toLowerCase().replaceAll(" ", "-")}><div className="page-scene-label"><span className="scene-orbit-mark">✧</span><span>IGNITE / EMERIS INQUILINE</span><i /> <strong>{section.toUpperCase()}</strong><small>TYPE II VIEW</small></div>{renderPage()}</div>
         </div>
 
         <footer className="app-footer">
-          <span>LUCIÃˆL COMMAND</span>
-          <span>LOCAL FOUNDATION Â· MILESTONE 01</span>
+          <span>IGNITE · EMERIS INQUILINE TYPE II</span>
+          <span>UNIFIED OPERATING ENVIRONMENT · LOCAL SESSION</span>
         </footer>
       </main>
 
