@@ -108,6 +108,7 @@ export default function SpatialCommandShell({
         tabIndex={0}
       >
         <div className="orbital-track" aria-hidden="true"><span/><span/><span/></div>
+        <span className="orbit-scroll-hint">SCROLL TO ROTATE <i>↕</i></span>
         {destinations.map((item) => (
           <button key={item.name} className={`orbital-destination tint-${item.tint} ${section === item.name ? "active" : ""}`} data-sector={item.code} onClick={() => onNavigate(item.name)} aria-current={section === item.name ? "page" : undefined}>
             <span className="orbital-dot"><i /></span>
