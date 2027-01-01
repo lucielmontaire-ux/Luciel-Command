@@ -2,6 +2,7 @@
 import GlobalCommandLayer from "./components/GlobalCommandLayer";
 import ResearchDesk from "./components/ResearchDesk";
 import CommandCanvas from "./components/CommandCanvas";
+import SpatialCommandShell from "./components/SpatialCommandShell";
 import { InvestorNetworkWorkspace, ContentStudioWorkspace, AutomationWorkspace, SystemWorkspace } from "./components/WorkspacePanels";
 import type {
   FormEvent,
@@ -34,17 +35,6 @@ type Section =
   | "Content Studio"
   | "Automation"
   | "System";
-
-const NAVIGATION: Section[] = [
-  "Command Canvas",
-  "Overview",
-  "Opportunities",
-  "Investor Network",
-  "Research Desk",
-  "Content Studio",
-  "Automation",
-  "System",
-];
 
 const EMPTY_FORM: OpportunityInput = {
   address: "",
@@ -110,7 +100,6 @@ function App() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState<OpportunityInput>(EMPTY_FORM);
   const [formError, setFormError] = useState("");
-  const [mobileMenu, setMobileMenu] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
 
   useEffect(() => {
@@ -458,82 +447,29 @@ function App() {
   }
 
   return (
-    <div className="app-shell">
-      <aside className={`sidebar ${mobileMenu ? "open" : ""}`}>
-        <div className="brand">
-          <div className="brand-mark">L</div>
-          <div>
-            <strong>LUCIÃˆL</strong>
-            <span>IGNITE · EMERIS INQUILINE</span>
+    <SpatialCommandShell
+      section={section}
+      onNavigate={setSection}
+      onOpenCommand={() => setCommandOpen(true)}
+    >
+      <div className="content">
+        {storageError && storageReady && (
+          <div className="notice error-notice" role="alert">
+            <strong>Storage warning:</strong> {storageError}
           </div>
+        )}
+        <div key={section} className="page-transition" data-workspace={section.toLowerCase().replaceAll(" ", "-")}>
+          <div className="page-scene-label">
+            <span className="scene-orbit-mark">✧</span>
+            <span>IGNITE / EMERIS INQUILINE</span>
+            <i />
+            <strong>{section.toUpperCase()}</strong>
+            <small>TYPE II VIEW</small>
+          </div>
+          {renderPage()}
         </div>
-
-        <div className="nav-label">WORKSPACE</div>
-
-        <nav aria-label="Main navigation">
-          {NAVIGATION.map((item, index) => (
-            <button
-              key={item}
-              className={`nav-item ${section === item ? "active" : ""}`}
-              onClick={() => {
-                setSection(item);
-                setMobileMenu(false);
-              }}
-            >
-              <span className="nav-index">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              {item}
-            </button>
-          ))}
-        </nav>
-
-        <div className="sidebar-footer">
-          <span className="status-dot positive" />
-          <div>
-            <strong>LOCAL APPLICATION</strong>
-            <span>Foundation milestone</span>
-          </div>
-        </div>
-      </aside>
-
-      <main className="main-area">
-        <header className="topbar">
-          <button
-            className="mobile-menu-button"
-            onClick={() => setMobileMenu(!mobileMenu)}
-            aria-label="Toggle navigation"
-          >
-            â˜°
-          </button>
-
-          <div className="breadcrumb">
-            LUCIÃˆL <span>/</span> {section.toUpperCase()}
-          </div>
-
-          <button className="global-command-trigger" onClick={() => setCommandOpen(true)} aria-label="Open universal command interface" title="Open commands (Ctrl or Cmd + K)"><span aria-hidden="true">✧</span> <span>COMMAND</span> <kbd>CTRL K</kbd></button>
-
-          <div className="topbar-status">
-            <span className="status-dot positive" />
-            <span>TYPE II · LOCAL SESSION</span>
-          </div>
-        </header>
-
-        <div className="content">
-          {storageError && storageReady && (
-            <div className="notice error-notice" role="alert">
-              <strong>Storage warning:</strong> {storageError}
-            </div>
-          )}
-
-          <div key={section} className="page-transition" data-workspace={section.toLowerCase().replaceAll(" ", "-")}><div className="page-scene-label"><span className="scene-orbit-mark">✧</span><span>IGNITE / EMERIS INQUILINE</span><i /> <strong>{section.toUpperCase()}</strong><small>TYPE II VIEW</small></div>{renderPage()}</div>
-        </div>
-
-        <footer className="app-footer">
-          <span>IGNITE · EMERIS INQUILINE TYPE II</span>
-          <span>UNIFIED OPERATING ENVIRONMENT · LOCAL SESSION</span>
-        </footer>
-      </main>
+      </div>
+    </SpatialCommandShell>
 
       <GlobalCommandLayer
         open={commandOpen}
@@ -693,7 +629,6 @@ function App() {
           </section>
         </div>
       )}
-    </div>
   );
 }
 
