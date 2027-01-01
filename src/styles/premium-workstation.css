@@ -1312,3 +1312,58 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .orbital-destination { transition:none!important; }
 }
+
+
+/* Orbit is centered on the active destination, not a scrolling tab strip. */
+.orbital-navigation {
+  --orbit-x:clamp(76px,9.1vw,136px);
+  display:block;
+  overflow:hidden;
+  padding:0;
+  isolation:isolate;
+}
+.orbital-destination {
+  position:absolute;
+  left:50%;
+  top:29px;
+  width:118px;
+  min-width:118px;
+  margin-left:-59px;
+  justify-content:center;
+  transform-origin:50% 55%;
+}
+.orbital-destination[data-orbit-offset="0"] {
+  transform:translateX(calc(var(--orbit-offset) * var(--orbit-x))) translateY(-5px) scale(1.13);
+}
+.orbital-destination[data-orbit-offset="1"] {
+  transform:translateX(calc(var(--orbit-offset) * var(--orbit-x))) translateY(5px) perspective(700px) rotateY(-16deg) scale(.96);
+}
+.orbital-destination[data-orbit-offset="-1"] {
+  transform:translateX(calc(var(--orbit-offset) * var(--orbit-x))) translateY(5px) perspective(700px) rotateY(16deg) scale(.96);
+}
+.orbital-destination[data-orbit-offset="2"],
+.orbital-destination[data-orbit-offset="-2"] {
+  transform:translateX(calc(var(--orbit-offset) * var(--orbit-x))) translateY(13px) perspective(700px) rotateY(-25deg) scale(.84);
+}
+.orbital-destination[data-orbit-offset="-2"] {
+  transform:translateX(calc(var(--orbit-offset) * var(--orbit-x))) translateY(13px) perspective(700px) rotateY(25deg) scale(.84);
+}
+.orbital-destination[data-orbit-offset="3"],
+.orbital-destination[data-orbit-offset="-3"] {
+  transform:translateX(calc(var(--orbit-offset) * var(--orbit-x))) translateY(18px) perspective(700px) rotateY(-31deg) scale(.74);
+}
+.orbital-destination[data-orbit-offset="-3"] {
+  transform:translateX(calc(var(--orbit-offset) * var(--orbit-x))) translateY(18px) perspective(700px) rotateY(31deg) scale(.74);
+}
+.orbital-destination[data-orbit-offset="4"] {
+  transform:translateX(calc(var(--orbit-offset) * var(--orbit-x))) translateY(20px) scale(.68);
+}
+.orbital-destination.active { z-index:8; }
+.orbital-navigation:after { z-index:0; }
+.orbital-track { z-index:0; }
+.orbit-scroll-hint { z-index:10; }
+@media(max-width:700px) {
+  .orbital-navigation { --orbit-x:clamp(66px,14vw,94px); }
+  .orbital-destination { top:24px; }
+  .orbital-navigation:after { width:96vw; }
+}
