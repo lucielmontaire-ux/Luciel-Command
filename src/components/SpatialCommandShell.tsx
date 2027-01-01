@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type WheelEvent as ReactWheelEvent } from "react";
 import { Activity, ArrowUpRight, AudioLines, Bot, Command, Orbit, Sparkles } from "lucide-react";
 
 export type SpatialSection =
@@ -56,20 +56,20 @@ export default function SpatialCommandShell({
     setCamera({ zoom: 1, x: 0, y: 0, rotation: 0 });
   }
 
-  function handleStageWheel(event: React.WheelEvent<HTMLElement>) {
+  function handleStageWheel(event: ReactWheelEvent<HTMLElement>) {
     event.preventDefault();
     const amount = event.deltaY < 0 ? 0.045 : -0.045;
     zoomCamera(amount);
   }
 
-  function handleStagePointerDown(event: React.PointerEvent<HTMLElement>) {
+  function handleStagePointerDown(event: ReactPointerEvent<HTMLElement>) {
     if (event.button !== 1 && !(event.button === 0 && event.shiftKey)) return;
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
     dragOrigin.current = { x: event.clientX, y: event.clientY, cameraX: camera.x, cameraY: camera.y };
   }
 
-  function handleStagePointerMove(event: React.PointerEvent<HTMLElement>) {
+  function handleStagePointerMove(event: ReactPointerEvent<HTMLElement>) {
     if (!dragOrigin.current) return;
     setCamera((current) => ({
       ...current,
@@ -78,7 +78,7 @@ export default function SpatialCommandShell({
     }));
   }
 
-  function handleStagePointerUp(event: React.PointerEvent<HTMLElement>) {
+  function handleStagePointerUp(event: ReactPointerEvent<HTMLElement>) {
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
@@ -94,7 +94,7 @@ export default function SpatialCommandShell({
     onNavigate(destinations[nextIndex].name);
   }
 
-  function handleOrbitWheel(event: React.WheelEvent<HTMLElement>) {
+  function handleOrbitWheel(event: ReactWheelEvent<HTMLElement>) {
     event.preventDefault();
     if (wheelLock.current) return;
     wheelDelta.current += Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
