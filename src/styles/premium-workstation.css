@@ -1207,3 +1207,16 @@ body {
   .orbital-track { top:43px; }
   .orbital-destination { min-width:108px; }
 }
+
+.orbit-scroll-hint {
+  position:absolute;right:clamp(14px,3vw,42px);top:7px;z-index:4;
+  display:flex;align-items:center;gap:7px;
+  color:#718ba0;font:7px ui-monospace,monospace;letter-spacing:1.15px;
+  pointer-events:none;
+}
+.orbit-scroll-hint i {
+  display:grid;place-items:center;width:15px;height:15px;
+  border:1px solid rgba(124,208,211,.22);border-radius:50%;
+  color:#8ddedb;font-style:normal;font-size:9px;
+}
+@media(max-width:700px){.orbit-scroll-hint{right:12px;top:3px;font-size:6px}}
