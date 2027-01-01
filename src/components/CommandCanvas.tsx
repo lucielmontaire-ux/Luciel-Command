@@ -19,26 +19,26 @@ import "./CommandCanvas.css";
 
 const initialNodes: Node[] = [
   { id: "emeris", position: { x: 500, y: 285 }, data: { label: "EMERIS INQUILINE", subtitle: "Central intelligence · orchestration", state: "active", icon: "✧" }, type: "command", className: "command-node command-core" },
-  { id: "intake", position: { x: 80, y: 65 }, data: { label: "OPPORTUNITY INTAKE", subtitle: "Property leads · documents · links", state: "ready", icon: "↘" }, type: "command", className: "command-node" },
-  { id: "research", position: { x: 440, y: 25 }, data: { label: "ASSET INTELLIGENCE", subtitle: "Evidence · sold comps · market", state: "standby", icon: "⌕" }, type: "command", className: "command-node" },
-  { id: "underwriting", position: { x: 850, y: 75 }, data: { label: "IGNITE UNDERWRITING", subtitle: "Deal math · finance structures", state: "standby", icon: "▥" }, type: "command", className: "command-node" },
-  { id: "investors", position: { x: 80, y: 340 }, data: { label: "INVESTOR INTELLIGENCE", subtitle: "Buyer criteria · qualification", state: "standby", icon: "◎" }, type: "command", className: "command-node" },
-  { id: "matching", position: { x: 440, y: 500 }, data: { label: "DEAL MATCHING", subtitle: "Property-to-buyer fit analysis", state: "standby", icon: "⟷" }, type: "command", className: "command-node" },
-  { id: "communications", position: { x: 850, y: 350 }, data: { label: "COMMUNICATIONS", subtitle: "Message review · draft preparation", state: "standby", icon: "✉" }, type: "command", className: "command-node" },
-  { id: "followup", position: { x: 80, y: 620 }, data: { label: "FOLLOW-UP OPERATIONS", subtitle: "Next actions · milestone tracking", state: "standby", icon: "◷" }, type: "command", className: "command-node" },
-  { id: "capital", position: { x: 850, y: 620 }, data: { label: "CAPITAL & REFERRALS", subtitle: "Introductions · fee outcomes", state: "standby", icon: "◇" }, type: "command", className: "command-node" },
+  { id: "intake", position: { x: 80, y: 65 }, data: { label: "OPPORTUNITY INTAKE", subtitle: "Property leads · documents · links", state: "ready", icon: "↘" }, type: "command", className: "command-node command-node-intake" },
+  { id: "research", position: { x: 440, y: 25 }, data: { label: "ASSET INTELLIGENCE", subtitle: "Evidence · sold comps · market", state: "standby", icon: "⌕" }, type: "command", className: "command-node command-node-research" },
+  { id: "underwriting", position: { x: 850, y: 75 }, data: { label: "IGNITE UNDERWRITING", subtitle: "Deal math · finance structures", state: "standby", icon: "▥" }, type: "command", className: "command-node command-node-ignite" },
+  { id: "investors", position: { x: 80, y: 340 }, data: { label: "INVESTOR INTELLIGENCE", subtitle: "Buyer criteria · qualification", state: "standby", icon: "◎" }, type: "command", className: "command-node command-node-investor" },
+  { id: "matching", position: { x: 440, y: 500 }, data: { label: "DEAL MATCHING", subtitle: "Property-to-buyer fit analysis", state: "standby", icon: "⟷" }, type: "command", className: "command-node command-node-match" },
+  { id: "communications", position: { x: 850, y: 350 }, data: { label: "COMMUNICATIONS", subtitle: "Message review · draft preparation", state: "standby", icon: "✉" }, type: "command", className: "command-node command-node-comms" },
+  { id: "followup", position: { x: 80, y: 620 }, data: { label: "FOLLOW-UP OPERATIONS", subtitle: "Next actions · milestone tracking", state: "standby", icon: "◷" }, type: "command", className: "command-node command-node-followup" },
+  { id: "capital", position: { x: 850, y: 620 }, data: { label: "CAPITAL & REFERRALS", subtitle: "Introductions · fee outcomes", state: "standby", icon: "◇" }, type: "command", className: "command-node command-node-capital" },
   { id: "approval", position: { x: 500, y: 760 }, data: { label: "APPROVAL GATE", subtitle: "Human review before external action", state: "guarded", icon: "⬡" }, type: "command", className: "command-node command-approval" },
 ];
 
 const initialEdges: Edge[] = [
-  { id: "e-intake-emeris", source: "intake", target: "emeris", animated: true, className: "command-edge" },
-  { id: "e-emeris-research", source: "emeris", target: "research", animated: true, className: "command-edge" },
-  { id: "e-research-underwriting", source: "research", target: "underwriting", animated: true, className: "command-edge" },
-  { id: "e-investors-emeris", source: "investors", target: "emeris", animated: true, className: "command-edge" },
-  { id: "e-emeris-matching", source: "emeris", target: "matching", animated: true, className: "command-edge" },
-  { id: "e-matching-investors", source: "matching", target: "investors", className: "command-edge" },
-  { id: "e-emeris-comms", source: "emeris", target: "communications", animated: true, className: "command-edge" },
-  { id: "e-comms-followup", source: "communications", target: "followup", className: "command-edge" },
+  { id: "e-intake-emeris", source: "intake", target: "emeris", animated: true, className: "command-edge command-edge-cyan" },
+  { id: "e-emeris-research", source: "emeris", target: "research", animated: true, className: "command-edge command-edge-blue" },
+  { id: "e-research-underwriting", source: "research", target: "underwriting", animated: true, className: "command-edge command-edge-violet" },
+  { id: "e-investors-emeris", source: "investors", target: "emeris", animated: true, className: "command-edge command-edge-mint" },
+  { id: "e-emeris-matching", source: "emeris", target: "matching", animated: true, className: "command-edge command-edge-blue" },
+  { id: "e-matching-investors", source: "matching", target: "investors", className: "command-edge command-edge-rose" },
+  { id: "e-emeris-comms", source: "emeris", target: "communications", animated: true, className: "command-edge command-edge-amber" },
+  { id: "e-comms-followup", source: "communications", target: "followup", className: "command-edge command-edge-mint" },
   { id: "e-followup-capital", source: "followup", target: "capital", className: "command-edge" },
   { id: "e-emeris-approval", source: "emeris", target: "approval", animated: true, className: "command-edge command-edge-guarded" },
 ];
@@ -92,7 +92,13 @@ function loadGraphState(): { nodes: Node[]; edges: Edge[] } {
         }),
         ...initialNodes.filter((node) => !savedNodeIds.has(node.id)),
       ],
-      edges: [...savedEdges, ...initialEdges.filter((edge) => !savedEdgeIds.has(edge.id))],
+      edges: [
+        ...savedEdges.map((edge) => {
+          const defaults = initialEdges.find((item) => item.id === edge.id);
+          return defaults ? { ...edge, className: defaults.className, animated: defaults.animated } : edge;
+        }),
+        ...initialEdges.filter((edge) => !savedEdgeIds.has(edge.id)),
+      ],
     };
   } catch {
     return { nodes: initialNodes, edges: initialEdges };
