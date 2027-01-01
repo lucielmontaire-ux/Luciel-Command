@@ -1380,18 +1380,15 @@ body {
   will-change: transform;
   transition: transform .48s cubic-bezier(.18,.78,.18,1);
 }
-.universe-stage:has(.universe-camera:active) .universe-camera {
-  transition: none;
-}
 .universe-camera-controls {
-  position: sticky;
+  position: absolute;
   z-index: 12;
   top: 12px;
-  float: right;
+  right: clamp(18px,3.2vw,52px);
   display: flex;
   align-items: center;
   gap: 5px;
-  margin: 10px clamp(18px,3.2vw,52px) -42px 0;
+  margin: 0;
   padding: 5px;
   border: 1px solid rgba(133,196,216,.2);
   border-radius: 11px;
@@ -1431,7 +1428,7 @@ body {
 .universe-camera-readout {
   position: absolute;
   z-index: 3;
-  top: 11px;
+  top: 43px;
   left: clamp(18px,3.2vw,52px);
   display: flex;
   gap: 13px;
@@ -1452,7 +1449,7 @@ body {
 }
 .universe-camera-controls button { cursor: pointer; }
 @media(max-width:700px) {
-  .universe-camera-controls { margin-right: 12px; }
+  .universe-camera-controls { right: 12px; top: 10px; }
   .universe-camera-readout { top: 47px; left: 13px; gap: 8px; font-size: 6px; }
 }
 @media(prefers-reduced-motion:reduce) {
