@@ -66,7 +66,7 @@ export default function GlobalCommandLayer({
       <section className="global-command-panel" role="dialog" aria-modal="true" aria-labelledby="global-command-title">
         <div className="global-command-topline">
           <span className="global-command-mark"><Sparkles size={15} /></span>
-          <div><span className="eyebrow">LUCIÈL / UNIVERSAL CONTROL</span><h2 id="global-command-title">Command interface</h2></div>
+          <div><span className="eyebrow">IGNITE / EMERIS INQUILINE · TYPE II</span><h2 id="global-command-title">Universal navigation</h2></div>
           <span className="global-command-live"><i /> LOCAL COMMANDS</span>
         </div>
         <div className="global-command-search">
