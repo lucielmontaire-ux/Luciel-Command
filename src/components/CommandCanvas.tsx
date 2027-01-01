@@ -80,9 +80,18 @@ function loadGraphState(): { nodes: Node[]; edges: Edge[] } {
     const savedEdges = Array.isArray(parsed.edges) ? parsed.edges : [];
     const savedNodeIds = new Set(savedNodes.map((node) => node.id));
     const savedEdgeIds = new Set(savedEdges.map((edge) => edge.id));
+    const defaultsById = new Map(initialNodes.map((node) => [node.id, node]));
     return {
-      // Preserve existing user layout and connections while adding new default agents.
-      nodes: [...savedNodes, ...initialNodes.filter((node) => !savedNodeIds.has(node.id))],
+      // Preserve user positions and custom graph state while refreshing known agent identity.
+      nodes: [
+        ...savedNodes.map((node) => {
+          const defaults = defaultsById.get(node.id);
+          return defaults
+            ? { ...node, data: defaults.data, type: defaults.type, className: defaults.className }
+            : node;
+        }),
+        ...initialNodes.filter((node) => !savedNodeIds.has(node.id)),
+      ],
       edges: [...savedEdges, ...initialEdges.filter((edge) => !savedEdgeIds.has(edge.id))],
     };
   } catch {
