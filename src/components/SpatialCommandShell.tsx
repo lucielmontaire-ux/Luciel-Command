@@ -34,6 +34,8 @@ export default function SpatialCommandShell({
   children: ReactNode;
 }) {
   const [coreOpen, setCoreOpen] = useState(false);
+  const [camera, setCamera] = useState({ zoom: 1, x: 0, y: 0, rotation: 0 });
+  const dragOrigin = useRef<{ x: number; y: number; cameraX: number; cameraY: number } | null>(null);
   const wheelDelta = useRef(0);
   const wheelLock = useRef(false);
   const activeDestination = destinations.findIndex((item) => item.name === section);
@@ -42,6 +44,50 @@ export default function SpatialCommandShell({
     const active = document.querySelector<HTMLElement>(".orbital-destination.active");
     active?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
   }, [section]);
+
+  function zoomCamera(amount: number) {
+    setCamera((current) => ({
+      ...current,
+      zoom: Math.min(1.32, Math.max(0.82, Number((current.zoom + amount).toFixed(2)))),
+    }));
+  }
+
+  function resetCamera() {
+    setCamera({ zoom: 1, x: 0, y: 0, rotation: 0 });
+  }
+
+  function handleStageWheel(event: React.WheelEvent<HTMLElement>) {
+    event.preventDefault();
+    const amount = event.deltaY < 0 ? 0.045 : -0.045;
+    zoomCamera(amount);
+  }
+
+  function handleStagePointerDown(event: React.PointerEvent<HTMLElement>) {
+    if (event.button !== 1 && !(event.button === 0 && event.shiftKey)) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragOrigin.current = { x: event.clientX, y: event.clientY, cameraX: camera.x, cameraY: camera.y };
+  }
+
+  function handleStagePointerMove(event: React.PointerEvent<HTMLElement>) {
+    if (!dragOrigin.current) return;
+    setCamera((current) => ({
+      ...current,
+      x: dragOrigin.current!.cameraX + (event.clientX - dragOrigin.current!.x),
+      y: dragOrigin.current!.cameraY + (event.clientY - dragOrigin.current!.y),
+    }));
+  }
+
+  function handleStagePointerUp(event: React.PointerEvent<HTMLElement>) {
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    dragOrigin.current = null;
+  }
+
+  function rotateCamera(direction: number) {
+    setCamera((current) => ({ ...current, rotation: current.rotation + direction * 2 }));
+  }
 
   function rotateOrbit(direction: number) {
     const nextIndex = (activeDestination + direction + destinations.length) % destinations.length;
@@ -122,10 +168,38 @@ export default function SpatialCommandShell({
         })}
       </nav>
 
-      <main className="universe-stage">
+      <main
+        className="universe-stage"
+        onWheel={handleStageWheel}
+        onPointerDown={handleStagePointerDown}
+        onPointerMove={handleStagePointerMove}
+        onPointerUp={handleStagePointerUp}
+        onPointerCancel={handleStagePointerUp}
+      >
         <div className="universe-stage-atmosphere" aria-hidden="true"><i/><i/><i/></div>
         <div className="universe-stage-meta"><span><i/> SPATIAL WORKSPACE</span><span>SECTOR {destinations.find((item) => item.name === section)?.code ?? "01"} <b>/</b> {section.toUpperCase()}</span><span>CAMERA LINKED</span></div>
-        <div className="universe-content" key={section} data-sector={section.toLowerCase().replaceAll(" ", "-")}>{children}</div>
+        <div className="universe-camera-readout" aria-live="polite">
+          <span>CAMERA <b>{Math.round(camera.zoom * 100)}%</b></span>
+          <span>POSITION <b>{Math.round(camera.x)} / {Math.round(camera.y)}</b></span>
+        </div>
+        <div className="universe-camera-controls" aria-label="Spatial camera controls">
+          <button type="button" onClick={() => zoomCamera(0.08)} aria-label="Zoom in">＋</button>
+          <button type="button" onClick={() => zoomCamera(-0.08)} aria-label="Zoom out">−</button>
+          <span />
+          <button type="button" onClick={() => rotateCamera(-1)} aria-label="Rotate camera left">↶</button>
+          <button type="button" onClick={() => rotateCamera(1)} aria-label="Rotate camera right">↷</button>
+          <button type="button" onClick={resetCamera} aria-label="Reset camera">RESET</button>
+        </div>
+        <div
+          className="universe-camera"
+          style={{
+            transform: `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${camera.zoom}) rotate(${camera.rotation}deg)`,
+          }}
+          key={section}
+          data-sector={section.toLowerCase().replaceAll(" ", "-")}
+        >
+          {children}
+        </div>
       </main>
 
       <footer className="universe-footer">
