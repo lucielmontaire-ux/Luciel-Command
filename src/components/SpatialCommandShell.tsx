@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Activity, ArrowUpRight, AudioLines, Bot, Command, Orbit, Sparkles } from "lucide-react";
 
 export type SpatialSection =
@@ -34,6 +34,31 @@ export default function SpatialCommandShell({
   children: ReactNode;
 }) {
   const [coreOpen, setCoreOpen] = useState(false);
+  const wheelDelta = useRef(0);
+  const wheelLock = useRef(false);
+  const activeDestination = destinations.findIndex((item) => item.name === section);
+
+  useEffect(() => {
+    const active = document.querySelector<HTMLElement>(".orbital-destination.active");
+    active?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  }, [section]);
+
+  function rotateOrbit(direction: number) {
+    const nextIndex = (activeDestination + direction + destinations.length) % destinations.length;
+    onNavigate(destinations[nextIndex].name);
+  }
+
+  function handleOrbitWheel(event: React.WheelEvent<HTMLElement>) {
+    event.preventDefault();
+    if (wheelLock.current) return;
+    wheelDelta.current += Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+    if (Math.abs(wheelDelta.current) < 48) return;
+    const direction = wheelDelta.current > 0 ? 1 : -1;
+    wheelDelta.current = 0;
+    wheelLock.current = true;
+    rotateOrbit(direction);
+    window.setTimeout(() => { wheelLock.current = false; }, 460);
+  }
 
   return (
     <div className="ignite-universe">
@@ -67,10 +92,24 @@ export default function SpatialCommandShell({
         </div>
       </header>
 
-      <nav className="orbital-navigation" aria-label="Orbital workspace navigation">
+      <nav
+        className="orbital-navigation"
+        aria-label="Orbital workspace navigation"
+        onWheel={handleOrbitWheel}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+            event.preventDefault();
+            rotateOrbit(1);
+          } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+            event.preventDefault();
+            rotateOrbit(-1);
+          }
+        }}
+        tabIndex={0}
+      >
         <div className="orbital-track" aria-hidden="true"><span/><span/><span/></div>
         {destinations.map((item) => (
-          <button key={item.name} className={`orbital-destination tint-${item.tint} ${section === item.name ? "active" : ""}`} onClick={() => onNavigate(item.name)} aria-current={section === item.name ? "page" : undefined}>
+          <button key={item.name} className={`orbital-destination tint-${item.tint} ${section === item.name ? "active" : ""}`} data-sector={item.code} onClick={() => onNavigate(item.name)} aria-current={section === item.name ? "page" : undefined}>
             <span className="orbital-dot"><i /></span>
             <span className="orbital-destination-copy"><small>{item.code}</small><strong>{item.name}</strong></span>
             {section === item.name && <span className="orbital-active-marker">IN VIEW</span>}
