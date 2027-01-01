@@ -113,7 +113,7 @@ export default function SpatialCommandShell({
           const rawOffset = index - activeDestination;
           const orbitOffset = ((rawOffset + destinations.length / 2 + destinations.length) % destinations.length) - destinations.length / 2;
           return (
-          <button key={item.name} className={`orbital-destination tint-${item.tint} ${section === item.name ? "active" : ""}`} data-sector={item.code} data-orbit-offset={orbitOffset} onClick={() => onNavigate(item.name)} aria-current={section === item.name ? "page" : undefined}>
+          <button key={item.name} className={`orbital-destination tint-${item.tint} ${section === item.name ? "active" : ""}`} data-sector={item.code} data-orbit-offset={orbitOffset} style={{ "--orbit-offset": orbitOffset } as React.CSSProperties} onClick={() => onNavigate(item.name)} aria-current={section === item.name ? "page" : undefined}>
             <span className="orbital-dot"><i /></span>
             <span className="orbital-destination-copy"><small>{item.code}</small><strong>{item.name}</strong></span>
             {section === item.name && <span className="orbital-active-marker">IN VIEW</span>}
