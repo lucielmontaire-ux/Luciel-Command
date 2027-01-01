@@ -57,9 +57,21 @@ export default function SpatialCommandShell({
   }
 
   function handleStageWheel(event: ReactWheelEvent<HTMLElement>) {
+    // Preserve ordinary page scrolling. Hold Ctrl (or Command on macOS) to zoom the camera.
+    if (!event.ctrlKey && !event.metaKey) return;
     event.preventDefault();
     const amount = event.deltaY < 0 ? 0.045 : -0.045;
-    zoomCamera(amount);
+    const nextZoom = Math.min(1.32, Math.max(0.82, Number((camera.zoom + amount).toFixed(2))));
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const pointerX = event.clientX - bounds.left;
+    const pointerY = event.clientY - bounds.top;
+    const ratio = nextZoom / camera.zoom;
+    setCamera((current) => ({
+      ...current,
+      zoom: nextZoom,
+      x: pointerX - (pointerX - current.x) * ratio,
+      y: pointerY - (pointerY - current.y) * ratio,
+    }));
   }
 
   function handleStagePointerDown(event: ReactPointerEvent<HTMLElement>) {
@@ -195,7 +207,6 @@ export default function SpatialCommandShell({
           style={{
             transform: `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${camera.zoom}) rotate(${camera.rotation}deg)`,
           }}
-          key={section}
           data-sector={section.toLowerCase().replaceAll(" ", "-")}
         >
           {children}
