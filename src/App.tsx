@@ -447,6 +447,7 @@ function App() {
   }
 
   return (
+    <>
     <SpatialCommandShell
       section={section}
       onNavigate={setSection}
@@ -629,6 +630,7 @@ function App() {
           </section>
         </div>
       )}
+    </>
   );
 }
 
