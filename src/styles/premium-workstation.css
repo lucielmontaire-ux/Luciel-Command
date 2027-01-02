@@ -1316,11 +1316,13 @@ body {
 
 /* Orbit is centered on the active destination, not a scrolling tab strip. */
 .orbital-navigation {
-  --orbit-x:clamp(76px,9.1vw,136px);
+  --orbit-x:clamp(122px,12.2vw,166px);
   display:block;
   overflow:hidden;
-  padding:0;
+  padding:0 54px;
   isolation:isolate;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
 }
 .orbital-destination {
   position:absolute;
@@ -1363,7 +1365,7 @@ body {
 .orbital-track { z-index:0; }
 .orbit-scroll-hint { z-index:10; }
 @media(max-width:700px) {
-  .orbital-navigation { --orbit-x:clamp(66px,14vw,94px); }
+  .orbital-navigation { --orbit-x:clamp(108px,19vw,132px); padding:0 38px; }
   .orbital-destination { top:24px; }
   .orbital-navigation:after { width:96vw; }
 }
@@ -1454,4 +1456,62 @@ body {
 }
 @media(prefers-reduced-motion:reduce) {
   .universe-camera { transition: none!important; }
+}
+
+
+/* NAVIGATION STABILITY — explicit stepping, separated hit targets */
+.orbital-navigation { user-select:none; }
+.orbital-destination {
+  width:118px;
+  min-width:118px;
+  min-height:48px;
+  margin-left:-59px;
+  cursor:pointer;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.orbital-destination:focus-visible {
+  outline:2px solid rgba(131,229,226,.9);
+  outline-offset:4px;
+}
+.orbit-step {
+  position:absolute;
+  z-index:12;
+  top:50%;
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  padding:0;
+  transform:translateY(-50%);
+  border:1px solid rgba(133,196,216,.22);
+  border-radius:50%;
+  background:rgba(8,18,31,.82);
+  color:#c7e8ec;
+  font:26px/1 Georgia,serif;
+  cursor:pointer;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.orbit-step:hover {
+  border-color:rgba(131,229,226,.55);
+  background:rgba(32,72,88,.92);
+  color:#fff;
+}
+.orbit-step:focus-visible {
+  outline:2px solid var(--lc-cyan);
+  outline-offset:3px;
+}
+.orbit-step-prev { left:14px; }
+.orbit-step-next { right:14px; }
+.orbit-scroll-hint { right:50%; transform:translateX(50%); opacity:.75; }
+@media(max-width:700px) {
+  .orbit-step { width:27px;height:27px;font-size:22px; }
+  .orbit-step-prev { left:7px; }
+  .orbit-step-next { right:7px; }
+  .orbit-scroll-hint { right:50%;top:3px;transform:translateX(50%);white-space:nowrap; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .orbit-step { transition:none!important; }
 }
