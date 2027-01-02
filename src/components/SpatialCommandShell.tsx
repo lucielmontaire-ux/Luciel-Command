@@ -36,14 +36,7 @@ export default function SpatialCommandShell({
   const [coreOpen, setCoreOpen] = useState(false);
   const [camera, setCamera] = useState({ zoom: 1, x: 0, y: 0, rotation: 0 });
   const dragOrigin = useRef<{ x: number; y: number; cameraX: number; cameraY: number } | null>(null);
-  const wheelDelta = useRef(0);
-  const wheelLock = useRef(false);
   const activeDestination = destinations.findIndex((item) => item.name === section);
-
-  useEffect(() => {
-    const active = document.querySelector<HTMLElement>(".orbital-destination.active");
-    active?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-  }, [section]);
 
   function zoomCamera(amount: number) {
     setCamera((current) => ({
@@ -106,18 +99,6 @@ export default function SpatialCommandShell({
     onNavigate(destinations[nextIndex].name);
   }
 
-  function handleOrbitWheel(event: ReactWheelEvent<HTMLElement>) {
-    event.preventDefault();
-    if (wheelLock.current) return;
-    wheelDelta.current += Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
-    if (Math.abs(wheelDelta.current) < 48) return;
-    const direction = wheelDelta.current > 0 ? 1 : -1;
-    wheelDelta.current = 0;
-    wheelLock.current = true;
-    rotateOrbit(direction);
-    window.setTimeout(() => { wheelLock.current = false; }, 460);
-  }
-
   return (
     <div className="ignite-universe">
       <header className="universe-header">
@@ -153,7 +134,6 @@ export default function SpatialCommandShell({
       <nav
         className="orbital-navigation"
         aria-label="Orbital workspace navigation"
-        onWheel={handleOrbitWheel}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight" || event.key === "ArrowDown") {
             event.preventDefault();
@@ -166,7 +146,9 @@ export default function SpatialCommandShell({
         tabIndex={0}
       >
         <div className="orbital-track" aria-hidden="true"><span/><span/><span/></div>
-        <span className="orbit-scroll-hint">SCROLL TO ROTATE <i>↕</i></span>
+        <span className="orbit-scroll-hint">SELECT A SECTOR <i>✧</i></span>
+        <button className="orbit-step orbit-step-prev" type="button" onClick={() => rotateOrbit(-1)} aria-label="Previous workspace">‹</button>
+        <button className="orbit-step orbit-step-next" type="button" onClick={() => rotateOrbit(1)} aria-label="Next workspace">›</button>
         {destinations.map((item, index) => {
           const rawOffset = index - activeDestination;
           const orbitOffset = ((rawOffset + destinations.length / 2 + destinations.length) % destinations.length) - destinations.length / 2;
