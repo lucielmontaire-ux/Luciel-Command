@@ -146,7 +146,7 @@ export function SystemWorkspace({ storageReady, storageError, opportunityCount }
     <div className="workspace-metrics">
       <WorkspaceMetric icon={Activity} label="APPLICATION" value="ONLINE" note="Local browser session" />
       <WorkspaceMetric icon={BriefcaseBusiness} label="LOCAL RECORDS" value={String(opportunityCount)} note="Opportunity store" />
-      <WorkspaceMetric icon={Network} label="EXTERNAL LINKS" value="00" note="No live sync active" />
+      <WorkspaceMetric icon={Network} label="API LAYER" value="BUILT" note="Local bridge · token required" />
       <WorkspaceMetric icon={ShieldCheck} label="CONTROL MODE" value="GUARDED" note="Human approval required" />
     </div>
     <section className="panel workspace-panel"><div className="workspace-panel-head"><div><span className="eyebrow">RUNTIME DIAGNOSTICS / 01</span><h3>Subsystem status</h3></div><Activity size={18}/></div>
