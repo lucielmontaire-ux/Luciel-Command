@@ -7,6 +7,7 @@ import {
   Users, Workflow,
 } from "lucide-react";
 import type { Opportunity } from "../domain/opportunity";
+import IntegrationCenter from "./IntegrationCenter";
 
 function PageIntro({ code, title, subtitle, status = "LOCAL WORKSPACE" }: { code: string; title: string; subtitle: string; status?: string }) {
   return <div className="workspace-intro"><div><span className="eyebrow">LUCIÈL COMMAND / {code}</span><h2>{title}</h2><p className="muted">{subtitle}</p></div><div className="workspace-live"><span className="status-dot positive" />{status}</div></div>;
@@ -137,8 +138,8 @@ export function SystemWorkspace({ storageReady, storageError, opportunityCount }
     ["Opportunity storage",storageReady?"Browser local storage available":"Storage needs attention",storageReady?"READY":"ATTENTION"],
     ["Visual workflow canvas","React Flow · local graph state","READY"],
     ["Property research","Local capture and manual evidence register","LOCAL"],
-    ["External data providers","No live provider adapter configured","NOT CONNECTED"],
-    ["Notion CRM synchronization","No direct synchronization configured","NOT CONNECTED"],
+    ["Local integration bridge","Read-only Node service on 127.0.0.1:4179","API STATUS INTEGRATION"],
+    ["Notion CRM adapter","Live read-only connection after local token setup","CONNECT BELOW"],
   ];
   return <div className="workspace-page">
     <PageIntro code="07 / ENVIRONMENT & GOVERNANCE" title="System Observatory" subtitle="A transparent view of the local workstation, data boundaries and integration readiness." status="LOCAL INSTANCE" />
@@ -151,6 +152,7 @@ export function SystemWorkspace({ storageReady, storageError, opportunityCount }
     <section className="panel workspace-panel"><div className="workspace-panel-head"><div><span className="eyebrow">RUNTIME DIAGNOSTICS / 01</span><h3>Subsystem status</h3></div><Activity size={18}/></div>
       {checks.map(([name,detail,state])=><div className="system-check-row" key={name}><div><strong>{name}</strong><small>{detail}</small></div><span className={state==="READY"?"system-state ready":state==="ATTENTION"?"system-state attention":"system-state"}>{state}</span></div>)}
     </section>
+    <IntegrationCenter />
     <div className="workspace-columns">
       <section className="panel workspace-panel"><div className="workspace-panel-head"><div><span className="eyebrow">DATA BOUNDARY / 02</span><h3>Where information lives</h3></div><Layers3 size={18}/></div>
         <div className="workspace-data-row"><strong>Browser local storage</strong><span>Opportunity records and canvas layout</span></div>
