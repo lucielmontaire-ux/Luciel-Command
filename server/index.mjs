@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.LUCIEL_API_PORT || 4179);
-const NOTION_VERSION = "2025-09-03";
+const NOTION_VERSION = "2026-12-01";
 const DATA_SOURCES = {
   properties: "432d4edb-d96d-81ab-8651-000ba68ea935",
   buyers: "432d4edb-d96d-8125-953d-000b6d974ef4",
