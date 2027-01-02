@@ -46,3 +46,16 @@ npm run build
 ## License
 
 MIT
+
+
+## Local Notion CRM connection
+
+The app includes a read-only bridge for the existing Deal Desk CRM. It reads the Properties, Buyers, Deal Sources and Referrals data sources; it does not create, update, archive or delete CRM records.
+
+1. Create an internal Notion integration and grant it read-content access only.
+2. Share the Deal Desk CRM page and its four databases with that integration.
+3. Copy .env.example to .env.local and set NOTION_API_KEY in .env.local.
+4. In a separate terminal, run npm run server.
+5. Restart the Vite development server with npm run dev, then open System Observatory and choose Test connection & load CRM.
+
+The token is read only by the local Node process. It is never placed in browser code, returned by an API route, or stored in the repository. Keep .env.local private. This bridge is local-only and exposes GET routes only.
