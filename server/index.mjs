@@ -59,12 +59,15 @@ async function notionRequest(path, options = {}) {
   return payload;
 }
 
-async function queryAllRows(dataSourceId) {
+async function queryAllRows(dataSourceId, filterProperties = []) {
   const rows = [];
   let cursor;
   let pagesRead = 0;
   do {
-    const payload = await notionRequest("/data_sources/" + dataSourceId + "/query", {
+    const query = new URLSearchParams();
+    for (const property of filterProperties) query.append("filter_properties", property);
+    const endpoint = "/data_sources/" + dataSourceId + "/query" + (query.size ? "?" + query.toString() : "");
+    const payload = await notionRequest(endpoint, {
       method: "POST",
       body: JSON.stringify({ page_size: 100, ...(cursor ? { start_cursor: cursor } : {}) }),
     });
@@ -88,7 +91,12 @@ function selectValue(property) {
 
 async function buildCrmSummary() {
   const identity = await notionRequest("/users/me");
-  const entries = await Promise.all(Object.entries(DATA_SOURCES).map(async ([key, id]) => [key, await queryAllRows(id)]));
+  // Notion API 2026-12-01 returns only each row's title property unless
+  // the requested property names are explicitly listed in filter_properties.
+  const entries = await Promise.all(Object.entries(DATA_SOURCES).map(async ([key, id]) => [
+    key,
+    await queryAllRows(id, key === "properties" ? ["Address", "Market", "Asking", "ARV", "Stage", "Strategies"] : []),
+  ]));
   const data = Object.fromEntries(entries);
   const properties = data.properties.rows.map((page) => {
     const p = page.properties || {};
